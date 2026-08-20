@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TechDebt.Core\TechDebt.Core.csproj" />
+    <ProjectReference Include="..\TechDebt.Infrastructure\TechDebt.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

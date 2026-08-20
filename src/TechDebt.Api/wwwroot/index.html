@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technical Debt Tracker</title>
+  <style>
+    :root { --bg:#10131a; --card:#1a2030; --line:#2c3548; --text:#e8eefc; --muted:#97a4c0; --accent:#9ad7ff; --bad:#ff8a80; }
+    body { margin:0; font-family:Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+    main { max-width:1100px; margin:0 auto; padding:28px 18px; }
+    .card,.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .stat b { display:block; font-size:32px; }
+    button { background:var(--accent); border:0; border-radius:8px; padding:10px 14px; font-weight:700; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+    .Critical,.High { color:var(--bad); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Startup Technical Debt Tracker</h1>
+  <p style="color:var(--muted)">Catch missing backups, expiring certs, preview packages, and CI gaps before they become incidents.</p>
+  <p><button id="sample">Scan sample startup</button></p>
+  <div class="card" id="summary" hidden></div>
+  <div class="card" style="margin-top:16px">
+    <h2>Findings</h2>
+    <table><thead><tr><th>Sev</th><th>Check</th><th>Issue</th><th>Fix</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</main>
+<script>
+  document.getElementById("sample").onclick = async () => {
+    const scan = await (await fetch("/api/scans/sample", { method:"POST" })).json();
+    document.getElementById("summary").hidden = false;
+    document.getElementById("summary").innerHTML = `<div class="stat"><span>Score</span><b>${scan.score}</b></div><p>${scan.narrative}</p>`;
+    document.getElementById("rows").innerHTML = scan.findings.map(item =>
+      `<tr><td class="${item.severity}">${item.severity}</td><td>${item.checkId}</td><td><b>${item.title}</b><br/>${item.details}</td><td>${item.remediation || ""}</td></tr>`).join("");
+  };
+</script>
+</body>
+</html>

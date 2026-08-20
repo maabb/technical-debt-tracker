@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TechDebt.Api/TechDebt.Api.csproj" />
+    <Project Path="src/TechDebt.Core/TechDebt.Core.csproj" />
+    <Project Path="src/TechDebt.Infrastructure/TechDebt.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TechDebt.Api.Tests/TechDebt.Api.Tests.csproj" />
+    <Project Path="tests/TechDebt.Core.Tests/TechDebt.Core.Tests.csproj" />
+  </Folder>
+</Solution>
